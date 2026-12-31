@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Nikhad Food</string>
+
+    <string name="offline_title">No Internet Connection</string>
+    <string name="offline_message">Please check your mobile data or Wi-Fi connection and tap Retry to reload Nikhad Food.</string>
+    <string name="still_offline_toast">Still offline. Please check your connection.</string>
+
+    <string name="server_error_title">Temporarily Unavailable</string>
+    <string name="server_error_message">The website is taking a moment to respond. Please tap Retry in a few seconds.</string>
+
+    <string name="ssl_error_title">Secure Connection Blocked</string>
+    <string name="ssl_error_message">A valid SSL certificate could not be verified. For your safety, this page was not loaded.</string>
+
+    <string name="config_error_title">Invalid Website URL</string>
+    <string name="config_error_message">Please set a valid HTTPS WEBSITE_URL in Config.kt before running the app.</string>
+
+    <string name="retry_label">Retry</string>
+    <string name="file_chooser_title">Select file</string>
+    <string name="file_chooser_unavailable">No compatible file picker found on this device.</string>
+    <string name="external_app_unavailable">No app found to open this link.</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#14532D</color>
+    <color name="brand_primary_dark">#0F3F22</color>
+    <color name="brand_accent">#F28C28</color>
+    <color name="splash_background">#FFFFFF</color>
+    <color name="ic_launcher_background">#14532D</color>
+    <color name="app_surface">#FFFFFF</color>
+    <color name="text_primary">#141F19</color>
+    <color name="text_secondary">#526259</color>
+    <color name="progress_track">#E6EEE8</color>
+    <color name="retry_tint">#14532D</color>
+</resources>

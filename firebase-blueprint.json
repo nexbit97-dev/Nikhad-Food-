@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Product category with Bangla and English names and optional subcategories.",
+      "type": "object",
+      "properties": {
+        "nameBn": { "type": "string", "maxLength": 100 },
+        "nameEn": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "image": { "type": "string", "maxLength": 160000 },
+        "subcategories": { "type": "array" },
+        "sortOrder": { "type": "number" },
+        "featured": { "type": "boolean" }
+      },
+      "required": ["nameBn", "nameEn", "slug", "sortOrder", "featured"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Organic or traditional food product with weight variants and stock.",
+      "type": "object",
+      "properties": {
+        "nameBn": { "type": "string", "maxLength": 160 },
+        "nameEn": { "type": "string", "maxLength": 160 },
+        "slug": { "type": "string", "maxLength": 120 },
+        "categorySlug": { "type": "string", "maxLength": 80 },
+        "subcategory": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "price": { "type": "number" },
+        "oldPrice": { "type": "number" },
+        "stock": { "type": "number" },
+        "badge": {
+          "type": "string",
+          "enum": ["none", "Best Selling", "New", "Pre-order"]
+        },
+        "images": { "type": "array" },
+        "variants": { "type": "array" },
+        "isTopSelling": { "type": "boolean" },
+        "isCookingEssential": { "type": "boolean" },
+        "isJustForYou": { "type": "boolean" },
+        "isOffer": { "type": "boolean" },
+        "isPlaceholder": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameBn", "nameEn", "slug", "categorySlug", "description", "price", "stock", "badge", "images", "variants"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Hero slider or wide promotional banner.",
+      "type": "object",
+      "properties": {
+        "slot": { "type": "string", "enum": ["hero", "wide_promo"] },
+        "titleBn": { "type": "string", "maxLength": 140 },
+        "subtitleBn": { "type": "string", "maxLength": 260 },
+        "ctaLabel": { "type": "string", "maxLength": 50 },
+        "ctaLink": { "type": "string", "maxLength": 200 },
+        "image": { "type": "string", "maxLength": 260000 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["slot", "titleBn", "subtitleBn", "ctaLabel", "ctaLink", "image", "sortOrder", "active"]
+    },
+    "Combo": {
+      "title": "Combo",
+      "description": "Exclusive combo deal with old price, new price, and savings.",
+      "type": "object",
+      "properties": {
+        "titleBn": { "type": "string", "maxLength": 160 },
+        "titleEn": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1000 },
+        "itemsSummary": { "type": "string", "maxLength": 400 },
+        "oldPrice": { "type": "number" },
+        "price": { "type": "number" },
+        "stock": { "type": "number" },
+        "image": { "type": "string", "maxLength": 160000 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["titleBn", "titleEn", "itemsSummary", "oldPrice", "price", "stock", "image", "active"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount coupon validated at checkout.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32, "pattern": "^[A-Z0-9_-]+$" },
+        "discountType": { "type": "string", "enum": ["flat", "percent"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["code", "discountType", "value", "minOrder", "active"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer or guest order with PII restricted to owner and admin.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 32, "pattern": "^BB-[0-9]{4,10}$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20, "pattern": "^[0-9+\\-\\s]{8,20}$" },
+        "address": { "type": "string", "maxLength": 500 },
+        "deliveryArea": { "type": "string", "enum": ["inside_dhaka", "outside_dhaka"] },
+        "deliveryCharge": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bkash", "nagad"] },
+        "paymentPhone": { "type": "string", "maxLength": 20 },
+        "transactionId": { "type": "string", "maxLength": 64 },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "discountAmount": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "total": { "type": "number" },
+        "items": { "type": "array" },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerName", "phone", "address", "deliveryArea", "deliveryCharge", "paymentMethod", "subtotal", "discountAmount", "total", "items", "status", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "PII-free status snapshot keyed by orderNumber_phoneDigits for guest order tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 32 },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"]
+        },
+        "deliveryArea": { "type": "string", "enum": ["inside_dhaka", "outside_dhaka"] },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bkash", "nagad"] },
+        "itemCount": { "type": "number" },
+        "total": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "status", "deliveryArea", "paymentMethod", "itemCount", "total", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Verified customer review for a product. Starts empty until real reviews are submitted.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "userId", "authorName", "rating", "comment", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile info (owner and admin read only).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 500 },
+        "photoUrl": { "type": "string", "maxLength": 60000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "updatedAt"]
+    },
+    "WishlistItem": {
+      "title": "WishlistItem",
+      "description": "Saved product reference in a user's wishlist.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "addedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Editable store branding, theme colors, homepage layout/headings, delivery charges, contact details, social links, and payment instructions.",
+      "type": "object",
+      "properties": {
+        "insideDhakaCharge": { "type": "number" },
+        "outsideDhakaCharge": { "type": "number" },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 240 },
+        "bkashNumber": { "type": "string", "maxLength": 60 },
+        "nagadNumber": { "type": "string", "maxLength": 60 },
+        "announcement": { "type": "string", "maxLength": 200 },
+        "brandName": { "type": "string", "maxLength": 60 },
+        "brandTagline": { "type": "string", "maxLength": 400 },
+        "logoUrl": { "type": "string", "maxLength": 120000 },
+        "primaryColor": { "type": "string", "maxLength": 20 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "youtubeUrl": { "type": "string", "maxLength": 300 },
+        "copyrightText": { "type": "string", "maxLength": 200 },
+        "showHero": { "type": "boolean" },
+        "showCategories": { "type": "boolean" },
+        "showTopSelling": { "type": "boolean" },
+        "showHoney": { "type": "boolean" },
+        "showCombos": { "type": "boolean" },
+        "showDates": { "type": "boolean" },
+        "showWidePromo": { "type": "boolean" },
+        "showCooking": { "type": "boolean" },
+        "showJustForYou": { "type": "boolean" },
+        "showReviews": { "type": "boolean" },
+        "categoriesTitle": { "type": "string", "maxLength": 120 },
+        "topSellingTitle": { "type": "string", "maxLength": 120 },
+        "honeyTitle": { "type": "string", "maxLength": 120 },
+        "combosTitle": { "type": "string", "maxLength": 120 },
+        "datesTitle": { "type": "string", "maxLength": 120 },
+        "cookingTitle": { "type": "string", "maxLength": 120 },
+        "justForYouTitle": { "type": "string", "maxLength": 120 },
+        "reviewsTitle": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["insideDhakaCharge", "outsideDhakaCharge", "phone", "whatsapp", "email", "address", "bkashNumber", "nagadNumber", "updatedAt"]
+    },
+    "InfoPage": {
+      "title": "InfoPage",
+      "description": "Admin-editable informational and policy pages.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "enum": ["about", "contact", "faq", "how-to-order", "shipping", "refund", "exchange", "privacy", "terms"] },
+        "titleBn": { "type": "string", "maxLength": 160 },
+        "subtitleBn": { "type": "string", "maxLength": 300 },
+        "sections": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "titleBn", "subtitleBn", "sections"]
+    }
+  },
+  "firestore": {
+    "/infoPages/{pageSlug}": {
+      "schema": { "$ref": "#/entities/InfoPage" },
+      "description": "Editable static information and policy pages."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Store categories and subcategories."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Product catalog with variants and stock."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Homepage hero slider and wide promo banners."
+    },
+    "/combos/{comboId}": {
+      "schema": { "$ref": "#/entities/Combo" },
+      "description": "Exclusive combo deals."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Discount coupons keyed by uppercase code."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Guest and signed-in customer orders (PII restricted)."
+    },
+    "/orderTracking/{trackingKey}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "PII-free tracking snapshots keyed by orderNumber_phoneDigits."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer product reviews (starts empty)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered customer profiles (owner/admin only)."
+    },
+    "/users/{userId}/wishlist/{itemId}": {
+      "schema": { "$ref": "#/entities/WishlistItem" },
+      "description": "User wishlist items."
+    },
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Public store configuration and editable delivery charges."
+    }
+  }
+}

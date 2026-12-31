@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_surface">#0D1511</color>
+    <color name="text_primary">#F1F5F2</color>
+    <color name="text_secondary">#A7B8AE</color>
+    <color name="progress_track">#1F2E26</color>
+    <color name="retry_tint">#5EE69C</color>
+</resources>

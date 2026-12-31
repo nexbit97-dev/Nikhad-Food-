@@ -1,0 +1,6 @@
+{
+  "name": "Basar Bazar",
+  "description": "বাংলাদেশের বিশ্বস্ত অর্গানিক ও ঐতিহ্যবাহী খাবারের অনলাইন শপ — খাঁটি মধু, ঘি, সরিষার তেল, খেজুর, গুড়, মসলা ও নিত্যপ্রয়োজনীয় পণ্য।",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

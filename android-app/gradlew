@@ -1,0 +1,20 @@
+#!/bin/sh
+# Gradle wrapper startup script for Unix/macOS/Linux.
+# Note: Open this project in Android Studio (or run `gradle wrapper`) to generate
+# gradle/wrapper/gradle-wrapper.jar if it is not yet cached locally.
+APP_HOME=$(cd -P "$(dirname "$0")" && pwd)
+CLASSPATH="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+
+if [ ! -f "$CLASSPATH" ]; then
+    echo "ERROR: gradle/wrapper/gradle-wrapper.jar is missing." >&2
+    echo "Open the project in Android Studio (which auto-downloads Gradle) or run 'gradle wrapper --gradle-version 8.11.1' once." >&2
+    exit 1
+fi
+
+if [ -n "$JAVA_HOME" ]; then
+    JAVACMD="$JAVA_HOME/bin/java"
+else
+    JAVACMD="java"
+fi
+
+exec "$JAVACMD" -classpath "$CLASSPATH" org.gradle.wrapper.GradleWrapperMain "$@"
